@@ -58,21 +58,3 @@ curl -I http://localhost/new.html
 Check with `ls -Z` and `sudo ausearch -m AVC -ts recent`; fix with `sudo restorecon -v <file>`.
 
 ---
-
-## Template
-
-## Day N: Title
-
-**Symptom:**
-
-**Investigation**
-
-**Root cause:**
-
-**Fix**
-
-**Verification:**
-
-**Prevention:**
-
-**What I learned:**
