@@ -10,18 +10,33 @@ Topics: Linux permissions, systemd, networking, firewalld, Nginx, SSH, logs, Git
 ---
 
 ## Day 1: Nginx returns 403 Forbidden
-
-**Symptom:** `new.html` returns `403 Forbidden`, although Nginx is `active` and the port is open.
+**Symptom:** `/usr/share/nginx/html/new.html` returns `403 Forbidden`, although Nginx is `active` and the port is open.
 
 **Investigation**
 
+1. Check the Nginx error log:
+
 ```bash
 sudo tail -n 20 /var/log/nginx/error.log
+```
+
+Finding: `(13: Permission denied)` on `new.html`, so Nginx cannot open the file.
+
+2. Check the file permissions:
+
+```bash
 ls -l /usr/share/nginx/html/new.html
+```
+
+Finding: `-rw------- root root`, so only `root` can read it.
+
+3. Check every directory on the path:
+
+```bash
 namei -l /usr/share/nginx/html/new.html
 ```
 
-The error log shows `(13: Permission denied)`.
+Finding: all directories are `drwxr-xr-x`, so the problem is the file itself.
 
 **Root cause:** the file was `-rw------- root root`, so the `nginx` worker could not read it.
 
