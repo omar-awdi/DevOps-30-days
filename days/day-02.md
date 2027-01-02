@@ -22,7 +22,7 @@ Finding: `invalid parameter "server_name" in /etc/nginx/conf.d/site.conf:3`
 3. Open the config file:
 
 ```bash
-sudo cat /etc/nginx/conf.d/site.conf
+sudo nano /etc/nginx/conf.d/site.conf
 ```
 
 ```nginx
