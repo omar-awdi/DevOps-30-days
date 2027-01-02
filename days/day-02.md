@@ -20,6 +20,8 @@ sudo journalctl -u nginx -n 20 --no-pager
 
 Finding: `invalid parameter "server_name" in /etc/nginx/conf.d/site.conf:3`
 
+Open the file with `sudo nano /etc/nginx/conf.d/site.conf`.
+
 **Root cause:** missing `;` after `listen 80` on line 2.
 
 **Fix:** add the `;`, test the configuration, then restart and enable the service.
